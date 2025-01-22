@@ -2,6 +2,9 @@
 * A working [Ashita V4](https://github.com/AshitaXI/Ashita-v4beta) installation
 * a working [LuAshitacast](https://github.com/ThornyFFXI/LuAshitacast) installation
 
+# Editor Recommendations
+I recommend using Visual Studio Code with the Sumneko Lua extension installed. This repo includes definition files for all of my custom types and objects, so the lua language server can work with them.
+
 # Installation
 I highly recommend installing Smart.LAC using Git. This allows you to install updates with a single command in your terminal. 
 
@@ -31,6 +34,7 @@ Replace the contents of the generated lua file with the following 'boilerplate' 
 local smart = gFunc.LoadFile('smart.lac/smart.lua')
 if not smart then return nil end
 
+---@type sets
 local sets = T{ -- the structure of the sets file is described on the github wiki
 
 }
