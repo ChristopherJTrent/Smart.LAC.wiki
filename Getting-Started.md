@@ -55,3 +55,5 @@ local sets = T{ -- the structure of the sets file is described on the github wik
 
 return smart(sets)
 ```
+
+For more information on the sets table, take a look at [Sets Layout](https://github.com/ChristopherJTrent/Smart.LAC/wiki/Sets-layout)
