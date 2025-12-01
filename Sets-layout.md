@@ -26,7 +26,7 @@ The value of these fields can be either a String, or a special Table. If it is a
 For more information on how tables are handled as set member values, see the [LuAshitacast Docs](https://thornyffxi.github.io/LuAshitacast/profile.html)
 
 # How do I lay out my sets table?
-see below.
+see below. Not all of these sets will be useful or relevant to you. This is a semi-exhaustive list of all supported fields.
 ```lua
 local sets = T{
     general = T{
@@ -53,6 +53,24 @@ local sets = T{
             ['Charmed'] = T{
                 Neck = "Lavalier +1"
             }
+        },
+		geocolure = T{
+			-- geocolure idle set, will be equipped when a geomancer has a luopan out
+		},
+        pets = T{
+            default = T{
+                -- a set shared between all pet actions for whatever pet you're using.
+				-- 
+            },
+            bloodPact = T{
+                -- your Blood Pact: Rage set
+            },
+			weaponskill = T{
+				-- Puppetmaster Automaton weaponskill set
+			},
+			['<Action Name>'] = T{
+				-- sets for specific actions. This will most commonly be used for beastmaster
+			},
         }
     },
     weaponskill = T{
@@ -74,7 +92,13 @@ local sets = T{
         },
         buffs = T{
             -- any special precast sets when you have specific buffs
-        }
+        },
+		utsusemi = T{
+			-- utsusemi set for ninja
+		},
+		wrongarts = T{
+			-- set for casting spells in the wrong arts on scholar.
+		}
     },
     midcast = T{
         default = T{
@@ -88,13 +112,122 @@ local sets = T{
         },
         buffs = T{
             -- any buff sets go here, E.G. Perpetuance or Ebullience for scholar
-        }
+        },
+		dummySongs = T{
+			-- your set for casting dummy songs. This is provided for compatibility with gearswap based workflows
+		},
+		Geomancy = T{
+			-- geomancy abilities are handled somewhat specially
+		},
+		geocolure = T{
+			-- geocolure set for geomancer
+		},
+		indicolure = T{
+			-- indicolure set for geomancer
+		},
+		enmity = T{
+			-- enmity midcast set for Paladin and Rune Fencer
+		},
+		['Enfeebling Magic'] = T{
+			-- specialist enfeebling sets, currently only supported on Red Mage. Will be extended for use by all jobs in a future update.
+			default = T{
+				-- base set for all enfeebling magic
+			},
+			skill = T{
+				-- set for skill-based enfeebles. will be equipped for Distract III, Frazzle III, Poison, and Poison II
+			},
+			highSkill = T{
+				-- specialized high cap set for skill-based enfeebles. used for Distract III and Frazzle III
+			},
+			lowSkill = T{
+				-- specialized low cap set for skill-based enfeebles. used for Poison and Poison II
+			},
+			duration = T{
+				-- specialized set for Inundation
+			},
+			mAccDuration = T{
+				-- set for spells that want both magic accuracy and duration gear
+				-- used for Sleep, Sleep II, Bind, Break, and Silence
+			},
+			mAccPotency = T{
+				-- set for spells that want both enfeebling magic effect and magic accuracy
+				-- used for Gravity and Gravity II
+			},
+			mAcc = T{
+				-- set for spells that just want magic accuracy
+				-- used for Frazzle, Frazzle II, Distract, Distract II, and Dispel
+			},
+			MND = T{
+				-- set for spells that only scale on Mind
+				-- used for Paralyze, Paralyze II, Addle, Addle II, Slow, and Slow II
+			},
+			INT = T{
+				-- set for spells that only scale on Intelligence
+				-- used for Blind and Blind II
+			}
+		},
+		['Enhancing Magic'] = T{
+			-- specialized enhancing magic sets, only currently supported for Red Mage.
+			default = T{
+				-- base set for all enhancing magic
+			},
+			skill = T{
+				-- sets for spells that scale primarily on skill
+				-- used for Aquaveil, Stoneskin, Temper, Temper II, Enspells, and Gainspells
+			},
+			duration = T{
+				-- sets for spells that don't scale on skill, use duration gear
+				-- used for Blink, Haste, Haste II, Flurry, Flurry II, and Barspells
+			},
+			gainspell = T{
+				-- specialist gainspell gear, currently only relevant for Red Mage's Relic gloves +2 and higher.
+			},
+			targetOther = T{
+				-- sets to use when casting enhancing magic on other players. Currently only relevant for the set bonus on Red Mage's Empyrean equipment
+			}
+		},
+		helix = T{
+			-- sets for casting helix spells on scholar
+		},
+		storm = T{
+			-- sets for casting storm spells on scholar
+		},
+		barSpell = T{
+			-- sets for casting Barspells on White Mage
+		},
+		barElement = T{
+			-- sets for casting BarElement spells on White Mage
+		},
+		barStatus = T{
+			-- sets for casting BarStatus spells on White Mage
+		},
+		naSpells = T{
+			-- sets for casting -na spells on White Mage
+		}
     },
     ability = T{
         default = T{}, -- the default set will throw a warning if not present, but it's not super necessary for abilities
         ['Ability Name'] = T{ -- Examples: Quick Draw, Angon, etc.
 
-        }
+        },
+		phantomRoll = T{
+			-- phantom roll set for corsair
+		},
+		quickDraw = T{
+			-- quick draw (<element> shot) set for corsair
+		},
+		jigs = T{
+			-- jigs set for Dancer
+		},
+		steps = T{
+			-- steps set for Dancer
+		},
+		sambas = T{
+			-- sambas set for Dancer
+		},
+		enmity = T{
+			-- enmity ability set for Paladin and Rune Fencer
+		}
     },
     preshot = T{
         default = T{
@@ -115,6 +248,11 @@ local sets = T{
         default = T{
             -- no clue if anyone in the history of FFXI has had a gearset specifically tailored to item use, but if you do, here's where you put it.
         }
-    }
+    },
+	settings = T{
+		DummySongs = T{
+			-- a lua array of song names that will be treated as dummy songs. (see sets.midcast.dummySongs)
+		}
+	}
 }
 ```
